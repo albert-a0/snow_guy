@@ -1,0 +1,421 @@
+SNOW PLOWING SERVICE - PRICING STRUCTURE
+=========================================
+
+This document contains the pricing logic for the cost calculator form.
+All prices are estimates based on industry standards (2025).
+
+IMPORTANT: This pricing structure is for PLOWING ONLY services.
+No additional services (salting, hauling, walkways, etc.) are included.
+
+=========================================
+BASE RATES (per visit)
+=========================================
+
+PROPERTY TYPE:
+- Residential: Base rate multiplier = 1.0
+- Commercial: Base rate multiplier = 1.3
+
+AREA SIZE (Square Feet):
+Tiered pricing based on property size:
+  * 0 - 1,000 sq ft:      $0.035/sq ft
+  * 1,001 - 2,500 sq ft:  $0.030/sq ft
+  * 2,501 - 5,000 sq ft:  $0.025/sq ft
+  * 5,001 - 10,000 sq ft: $0.020/sq ft
+  * 10,001+ sq ft:        $0.015/sq ft
+
+MINIMUM CHARGE:
+- Residential: $50 per visit
+- Commercial: $75 per visit
+
+=========================================
+SNOW DEPTH MULTIPLIER
+=========================================
+- 1-3 inches:   1.0x (base rate)
+- 4-6 inches:   1.4x
+- 7-12 inches:  1.8x
+- 12+ inches:   2.5x
+
+=========================================
+ACCESS DIFFICULTY MULTIPLIER
+=========================================
+- Easy (Flat, wide access):          1.0x
+- Moderate (Some slopes/obstacles):   1.2x
+- Difficult (Steep, narrow, complex): 1.5x
+
+=========================================
+FREQUENCY DISCOUNTS
+=========================================
+- Per Visit:    No discount (1.0x)
+- Weekly:       5% discount (0.95x)
+- Monthly:      10% discount (0.90x)
+- Full Season:  20% discount (0.80x)
+
+=========================================
+CALCULATION FORMULA
+=========================================
+
+Step 1: Calculate Base Cost
+   Determine rate per sq ft based on area size tier
+   Base Cost = Area Size × Rate per sq ft
+
+Step 2: Apply Property Type Multiplier
+   Adjusted Cost = Base Cost × Property Type Multiplier
+   (1.0 for Residential, 1.3 for Commercial)
+
+Step 3: Apply Snow Depth Multiplier
+   Adjusted Cost = Adjusted Cost × Snow Depth Multiplier
+
+Step 4: Apply Difficulty Multiplier
+   Adjusted Cost = Adjusted Cost × Difficulty Multiplier
+
+Step 5: Apply Frequency Discount
+   Final Cost = Adjusted Cost × Frequency Discount
+
+Step 6: Apply Minimum Charge
+   If Final Cost < Minimum Charge, use Minimum Charge instead
+
+Step 7: For Seasonal/Monthly Contracts
+   Calculate total by multiplying per-visit cost by estimated visits
+
+=========================================
+DETAILED EXAMPLE CALCULATIONS
+=========================================
+
+EXAMPLE 1: Small Residential Driveway
+--------------------------------------
+Property Type: Residential
+Area Size: 800 sq ft
+Snow Depth: 1-3 inches
+Difficulty: Easy
+Frequency: Per Visit
+
+Step 1 - Base Cost:
+   800 sq ft × $0.035/sq ft (tier: 0-1,000) = $28.00
+
+Step 2 - Property Type Multiplier:
+   $28.00 × 1.0 (residential) = $28.00
+
+Step 3 - Snow Depth Multiplier:
+   $28.00 × 1.0 (1-3 inches) = $28.00
+
+Step 4 - Difficulty Multiplier:
+   $28.00 × 1.0 (easy) = $28.00
+
+Step 5 - Frequency Discount:
+   $28.00 × 1.0 (per visit) = $28.00
+
+Step 6 - Check Minimum:
+   $28.00 < $50.00 (residential minimum)
+   Use minimum: $50.00
+
+FINAL ESTIMATE: $50.00 per visit
+=======================================
+
+
+EXAMPLE 2: Medium Residential Driveway
+---------------------------------------
+Property Type: Residential
+Area Size: 2,000 sq ft
+Snow Depth: 4-6 inches
+Difficulty: Moderate
+Frequency: Per Visit
+
+Step 1 - Base Cost:
+   2,000 sq ft × $0.030/sq ft (tier: 1,001-2,500) = $60.00
+
+Step 2 - Property Type Multiplier:
+   $60.00 × 1.0 (residential) = $60.00
+
+Step 3 - Snow Depth Multiplier:
+   $60.00 × 1.4 (4-6 inches) = $84.00
+
+Step 4 - Difficulty Multiplier:
+   $84.00 × 1.2 (moderate) = $100.80
+
+Step 5 - Frequency Discount:
+   $100.80 × 1.0 (per visit) = $100.80
+
+Step 6 - Check Minimum:
+   $100.80 > $50.00 ✓
+
+FINAL ESTIMATE: $100.80 per visit
+=======================================
+
+
+EXAMPLE 3: Large Residential Driveway (Heavy Snow)
+---------------------------------------------------
+Property Type: Residential
+Area Size: 4,500 sq ft
+Snow Depth: 12+ inches
+Difficulty: Difficult
+Frequency: Per Visit
+
+Step 1 - Base Cost:
+   4,500 sq ft × $0.025/sq ft (tier: 2,501-5,000) = $112.50
+
+Step 2 - Property Type Multiplier:
+   $112.50 × 1.0 (residential) = $112.50
+
+Step 3 - Snow Depth Multiplier:
+   $112.50 × 2.5 (12+ inches) = $281.25
+
+Step 4 - Difficulty Multiplier:
+   $281.25 × 1.5 (difficult) = $421.88
+
+Step 5 - Frequency Discount:
+   $421.88 × 1.0 (per visit) = $421.88
+
+Step 6 - Check Minimum:
+   $421.88 > $50.00 ✓
+
+FINAL ESTIMATE: $421.90 per visit (rounded)
+=======================================
+
+
+EXAMPLE 4: Residential Weekly Contract
+---------------------------------------
+Property Type: Residential
+Area Size: 1,500 sq ft
+Snow Depth: 4-6 inches
+Difficulty: Easy
+Frequency: Weekly
+
+Step 1 - Base Cost:
+   1,500 sq ft × $0.030/sq ft (tier: 1,001-2,500) = $45.00
+
+Step 2 - Property Type Multiplier:
+   $45.00 × 1.0 (residential) = $45.00
+
+Step 3 - Snow Depth Multiplier:
+   $45.00 × 1.4 (4-6 inches) = $63.00
+
+Step 4 - Difficulty Multiplier:
+   $63.00 × 1.0 (easy) = $63.00
+
+Step 5 - Frequency Discount:
+   $63.00 × 0.95 (weekly = 5% discount) = $59.85
+
+Step 6 - Check Minimum:
+   $59.85 > $50.00 ✓
+
+PER-VISIT ESTIMATE: $59.85 (rounded to $60.00)
+
+WEEKLY RATE: $60.00 per visit
+(Approximately 4 visits/month = $240.00/month during winter)
+=======================================
+
+
+EXAMPLE 5: Small Commercial Parking Lot
+----------------------------------------
+Property Type: Commercial
+Area Size: 3,500 sq ft
+Snow Depth: 4-6 inches
+Difficulty: Easy
+Frequency: Per Visit
+
+Step 1 - Base Cost:
+   3,500 sq ft × $0.025/sq ft (tier: 2,501-5,000) = $87.50
+
+Step 2 - Property Type Multiplier:
+   $87.50 × 1.3 (commercial) = $113.75
+
+Step 3 - Snow Depth Multiplier:
+   $113.75 × 1.4 (4-6 inches) = $159.25
+
+Step 4 - Difficulty Multiplier:
+   $159.25 × 1.0 (easy) = $159.25
+
+Step 5 - Frequency Discount:
+   $159.25 × 1.0 (per visit) = $159.25
+
+Step 6 - Check Minimum:
+   $159.25 > $75.00 ✓
+
+FINAL ESTIMATE: $159.25 per visit
+=======================================
+
+
+EXAMPLE 6: Large Commercial Parking Lot (Monthly Contract)
+-----------------------------------------------------------
+Property Type: Commercial
+Area Size: 8,000 sq ft
+Snow Depth: 7-12 inches
+Difficulty: Moderate
+Frequency: Monthly
+
+Step 1 - Base Cost:
+   8,000 sq ft × $0.020/sq ft (tier: 5,001-10,000) = $160.00
+
+Step 2 - Property Type Multiplier:
+   $160.00 × 1.3 (commercial) = $208.00
+
+Step 3 - Snow Depth Multiplier:
+   $208.00 × 1.8 (7-12 inches) = $374.40
+
+Step 4 - Difficulty Multiplier:
+   $374.40 × 1.2 (moderate) = $449.28
+
+Step 5 - Frequency Discount:
+   $449.28 × 0.90 (monthly = 10% discount) = $404.35
+
+Step 6 - Check Minimum:
+   $404.35 > $75.00 ✓
+
+PER-VISIT ESTIMATE: $404.35 (rounded to $404.50)
+
+MONTHLY CONTRACT CALCULATION:
+   Assume 4 plowable events per month
+   $404.50 × 4 visits = $1,618.00
+
+FINAL MONTHLY RATE: $1,618.00 per month
+=======================================
+
+
+EXAMPLE 7: Very Large Commercial Property (Seasonal Contract)
+--------------------------------------------------------------
+Property Type: Commercial
+Area Size: 15,000 sq ft
+Snow Depth: 4-6 inches (average)
+Difficulty: Easy
+Frequency: Full Season
+
+Step 1 - Base Cost:
+   15,000 sq ft × $0.015/sq ft (tier: 10,001+) = $225.00
+
+Step 2 - Property Type Multiplier:
+   $225.00 × 1.3 (commercial) = $292.50
+
+Step 3 - Snow Depth Multiplier:
+   $292.50 × 1.4 (4-6 inches) = $409.50
+
+Step 4 - Difficulty Multiplier:
+   $409.50 × 1.0 (easy) = $409.50
+
+Step 5 - Frequency Discount:
+   $409.50 × 0.80 (seasonal = 20% discount) = $327.60
+
+Step 6 - Check Minimum:
+   $327.60 > $75.00 ✓
+
+PER-VISIT ESTIMATE: $327.60 (rounded to $327.50)
+
+SEASONAL CONTRACT CALCULATION:
+   Assume 20 plowable events in season
+   $327.50 × 20 visits = $6,550.00
+
+FINAL SEASONAL CONTRACT: $6,550.00
+(or $1,092 per month for 6-month season)
+=======================================
+
+
+EXAMPLE 8: Residential Seasonal Contract
+-----------------------------------------
+Property Type: Residential
+Area Size: 2,500 sq ft
+Snow Depth: 7-12 inches (average)
+Difficulty: Moderate
+Frequency: Full Season
+
+Step 1 - Base Cost:
+   2,500 sq ft × $0.030/sq ft (tier: 1,001-2,500) = $75.00
+
+Step 2 - Property Type Multiplier:
+   $75.00 × 1.0 (residential) = $75.00
+
+Step 3 - Snow Depth Multiplier:
+   $75.00 × 1.8 (7-12 inches) = $135.00
+
+Step 4 - Difficulty Multiplier:
+   $135.00 × 1.2 (moderate) = $162.00
+
+Step 5 - Frequency Discount:
+   $162.00 × 0.80 (seasonal = 20% discount) = $129.60
+
+Step 6 - Check Minimum:
+   $129.60 > $50.00 ✓
+
+PER-VISIT ESTIMATE: $129.60 (rounded to $130.00)
+
+SEASONAL CONTRACT CALCULATION:
+   Assume 20 plowable events in season
+   $130.00 × 20 visits = $2,600.00
+
+FINAL SEASONAL CONTRACT: $2,600.00
+(or $433 per month for 6-month season)
+=======================================
+
+=========================================
+SEASONAL VISIT ESTIMATES BY REGION
+=========================================
+
+Average snowfall events per season (varies by region):
+- Light snow regions (South):     8-12 plowable events
+- Moderate snow regions (Midwest): 15-20 plowable events
+- Heavy snow regions (Northeast):  25-35 plowable events
+
+When calculating seasonal contracts:
+- Use regional averages for your area
+- Apply 20% discount for upfront seasonal payment
+- Consider offering flexible payment plans
+
+=========================================
+REGIONAL PRICING ADJUSTMENTS
+=========================================
+
+Consider adjusting prices based on:
+- Local market rates (urban vs rural)
+- Competition in the area
+- Equipment costs and maintenance
+- Fuel prices
+- Labor costs
+- Insurance requirements
+
+Suggested adjustments:
+- Urban/High demand areas: +10-20%
+- Rural areas: -5-10%
+- Highly competitive markets: -5-15%
+
+=========================================
+NOTES FOR IMPLEMENTATION
+=========================================
+
+1. Always round final prices to nearest $0.50 or dollar
+2. Display price ranges when exact calculation not possible
+3. Include disclaimer: "Final quote subject to site inspection"
+4. Build in profit margin of 30-40%
+5. Account for equipment wear, fuel, labor, insurance
+6. Consider offering early-bird discounts (10-15% off)
+7. Seasonal contracts paid upfront get additional 5% discount
+
+=========================================
+PAYMENT STRUCTURE RECOMMENDATIONS
+=========================================
+
+PER-VISIT:
+- Payment due upon service completion
+- Ideal for occasional customers
+
+WEEKLY/MONTHLY:
+- Invoice at end of billing period
+- Payment due within 15 days
+- Ideal for regular customers
+
+SEASONAL:
+- 50% upfront, 50% mid-season OR
+- 100% upfront with 5% additional discount
+- Ideal for budget-conscious customers
+
+=========================================
+EMERGENCY/AFTER-HOURS PRICING (OPTIONAL)
+=========================================
+
+For 24/7 emergency services, consider adding surcharges:
+- After hours (6pm-6am): +25% surcharge
+- Weekends: +15% surcharge
+- Holidays: +50% surcharge
+- Same-day emergency call: +30% surcharge
+
+Note: Apply surcharges to the final calculated price,
+not to individual multipliers.
+
+=========================================

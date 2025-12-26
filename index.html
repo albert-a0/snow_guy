@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnowGuy - Professional Snow Plowing Services</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+    <!-- custom css -->
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-snow"></i> SnowGuy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#calculator">Cost Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-4">Professional Snow Plowing Services</h1>
+                    <p class="lead mb-4">Reliable, fast, and affordable snow removal for residential and commercial properties. Available 24/7 during winter storms.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#calculator" class="btn btn-light btn-lg">Get a Quote</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg">Contact Us</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="bi bi-snow2" style="font-size: 15rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Our Services</h2>
+                <p class="lead text-muted">Professional snow plowing for residential and commercial properties</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-house-door service-icon"></i>
+                            <h4 class="card-title mb-3">Residential Plowing</h4>
+                            <p class="card-text">Keep your driveway clear all winter long. Quick response times and careful attention to your property. Perfect for homeowners who need reliable snow removal.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-building service-icon"></i>
+                            <h4 class="card-title mb-3">Commercial Plowing</h4>
+                            <p class="card-text">Large parking lots, business complexes, and commercial properties. We ensure your business stays accessible and safe for customers and employees.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card">
+                        <div class="card-body text-center p-4">
+                            <i class="bi bi-clock-history service-icon"></i>
+                            <h4 class="card-title mb-3">Per-Visit Service</h4>
+                            <p class="card-text">Flexible pay-as-you-go service. No contracts or commitments required. Call us when you need us and pay only for the visits we make.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Calculator Section -->
+    <section id="calculator" class="cost-calculator">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Cost Calculator</h2>
+                <p class="lead text-muted">Get an instant estimate for your snow plowing needs</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form class="estimate-form" id="costEstimateForm">
+                        <div class="row g-3">
+                            <!-- Property Type -->
+                            <div class="col-md-6">
+                                <label for="propertyType" class="form-label">Property Type</label>
+                                <select class="form-select" id="propertyType" required>
+                                    <option value="" selected disabled>Choose...</option>
+                                    <option value="residential">Residential</option>
+                                    <option value="commercial">Commercial</option>
+                                </select>
+                            </div>
+
+                            <!-- Service Type - Hidden, always "plowing" -->
+                            <input type="hidden" id="serviceType" value="plowing">
+
+                            <!-- Frequency - Hidden, always "per-visit" -->
+                            <input type="hidden" id="frequency" value="per-visit">
+
+                            <!-- Driveway/Lot Size -->
+                            <div class="col-md-6">
+                                <label for="areaSize" class="form-label">Area Size (sq ft)</label>
+                                <input type="number" class="form-control" id="areaSize" placeholder="e.g., 2000" min="0" required>
+                            </div>
+
+                            <!-- Snow Depth -->
+                            <div class="col-md-6">
+                                <label for="snowDepth" class="form-label">Average Snow Depth (inches)</label>
+                                <select class="form-select" id="snowDepth" required>
+                                    <option value="" selected disabled>Choose...</option>
+                                    <option value="1-3">1-3 inches</option>
+                                    <option value="4-6">4-6 inches</option>
+                                    <option value="7-12">7-12 inches</option>
+                                    <option value="12+">12+ inches</option>
+                                </select>
+                            </div>
+
+                            <!-- Access Difficulty -->
+                            <div class="col-md-6">
+                                <label for="difficulty" class="form-label">Access Difficulty</label>
+                                <select class="form-select" id="difficulty" required>
+                                    <option value="" selected disabled>Choose...</option>
+                                    <option value="easy">Easy (Flat, wide access)</option>
+                                    <option value="moderate">Moderate (Some slopes/obstacles)</option>
+                                    <option value="difficult">Difficult (Steep, narrow, complex)</option>
+                                </select>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="(555) 123-4567" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="zipCode" class="form-label">Zip Code</label>
+                                <input type="text" class="form-control" id="zipCode" placeholder="12345" required>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-calculator me-2"></i>Calculate Estimate
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Estimate Result Display -->
+                        <div class="estimate-result" id="estimateResult">
+                            <h4 class="text-center mb-3"><i class="bi bi-check-circle-fill text-success me-2"></i>Your Estimated Cost</h4>
+                            <div class="text-center">
+                                <h2 class="display-4 fw-bold text-primary" id="estimatedPrice">$0.00</h2>
+                                <p class="text-muted mb-0">This is an estimated cost based on your selections.</p>
+                                <p class="text-muted">A representative will contact you with a final quote.</p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Footer Section -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3"><i class="bi bi-snow me-2"></i>SnowGuy</h5>
+                    <p>Your trusted partner for professional snow plowing services. We keep your property safe and accessible all winter long.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <p><i class="bi bi-telephone me-2"></i>(555) 123-4567</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@snowguy.com</p>
+                    <p><i class="bi bi-geo-alt me-2"></i>123 Winter Lane, Snow City, ST 12345</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Business Hours</h5>
+                    <p><strong>Winter Season:</strong><br>24/7 Emergency Service</p>
+                    <p><strong>Office Hours:</strong><br>Mon-Fri: 8AM - 6PM<br>Sat: 9AM - 4PM</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 SnowGuy Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
